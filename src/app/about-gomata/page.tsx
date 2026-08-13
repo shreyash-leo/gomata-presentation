@@ -626,22 +626,18 @@ export default function AboutGomataPage() {
           {/* Current Plot Card */}
           <div className="mt-12 bg-gradient-to-r from-[#6105A3] to-[#6105A3] rounded-3xl p-8 text-white">
             <h3 className="text-2xl font-bold">Current Investment Plot (TPS-11)</h3>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
               <div>
                 <p className="text-sm opacity-80">Village</p>
-                <p className="font-semibold">Vadavli, Nandgaon &amp; Turmale</p>
+                <p className="text-xl font-semibold">Vadavli</p>
               </div>
               <div>
-                <p className="text-sm opacity-80">FP No.</p>
-                <p className="font-semibold">TPS 11 - 585</p>
+                <p className="text-sm opacity-80">Village</p>
+                <p className="text-xl font-semibold">Nandgaon</p>
               </div>
               <div>
-                <p className="text-sm opacity-80">Size (sq.ft.)</p>
-                <p className="font-semibold">57,522</p>
-              </div>
-              <div>
-                <p className="text-sm opacity-80">Land (Guntha)</p>
-                <p className="font-semibold">133.6</p>
+                <p className="text-sm opacity-80">Village</p>
+                <p className="text-xl font-semibold">Turmale</p>
               </div>
             </div>
             <div className="mt-6 pt-4 border-t border-white/20 flex items-center gap-2">
