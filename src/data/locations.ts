@@ -77,18 +77,10 @@ export const locations = [
     id: 5,
     name: "Sai World City",
     position: [18.967620953336617, 73.12485649313783],
-    pricing: [
-      {
-        type: "2 BHK",
-        area: "878 - 931 sq.ft.",
-        price: "₹1.5 Cr+ onwards",
-      },
-      {
-        type: "3 BHK",
-        area: "1153 - 1373 sq.ft.",
-        price: "₹2 Cr+ onwards",
-      },
-    ],
+    description:
+      "• Sai World City is located in Town Planning Scheme 10 (TPS 10).\n" +
+      "• The approximate distance from our TPS 11 location is 2 km.\n" +
+      "• The project consists of a 33-storey building.",
     images: [
       "/images/saiworld/saiworld1.webp",
       "/images/saiworld/saiworld2.webp",
@@ -98,23 +90,10 @@ export const locations = [
     id: 6,
     name: "Marathon Nexzone",
     position: [18.965138252481747, 73.1264023439982],
-    pricing: [
-      {
-        type: "1 BHK",
-        area: "459 sq.ft.",
-        price: "₹62 Lakhs+ onwards",
-      },
-      {
-        type: "2 BHK",
-        area: "577 - 913 sq.ft.",
-        price: "₹79 Lakhs+ onwards",
-      },
-      {
-        type: "3 BHK",
-        area: "922 sq.ft.",
-        price: "₹1.25 Cr+ onwards",
-      },
-    ],
+    description:
+      "• Marathon Nexzone is located in Town Planning Scheme 10 (TPS 10).\n" +
+      "• The approximate distance from our TPS 11 location is 2 km.\n" +
+      "• The project consists of a 28-storey building.",
     images: [
       "/images/marathon/marathon1.webp",
       "/images/marathon/marathon2.webp",
@@ -124,23 +103,10 @@ export const locations = [
     id: 7,
     name: "Arihant Aspire",
     position: [18.962805898732505, 73.13132676130923],
-    pricing: [
-      {
-        type: "1 BHK",
-        area: "332 - 365 sq.ft.",
-        price: "₹40 Lakhs+ onwards",
-      },
-      {
-        type: "2 BHK",
-        area: "482 - 732 sq.ft.",
-        price: "₹50 Lakhs+ onwards",
-      },
-      {
-        type: "3 BHK",
-        area: "950 sq.ft.",
-        price: "₹1.2 Cr+ onwards",
-      },
-    ],
+    description:
+      "• Arihant Aspire is located in Town Planning Scheme 10 (TPS 10).\n" +
+      "• The approximate distance from our TPS 11 location is 2.3 km.\n" +
+      "• The project consists of a 42-storey building.",
     images: [
       "/images/arihant/arihant1.webp",
       "/images/arihant/arihant2.webp",

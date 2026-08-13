@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import { MapPinned } from "lucide-react";
@@ -14,9 +14,9 @@ const milestones = [
   },
   {
     year: "1998",
-    title: "Knowledge & Foundation",
+    title: "Thane Municipal Corporation",
     description:
-      "Started as a Tuition Teacher & Lecturer, believing education is the first step towards empowering minds and shaping futures.",
+      "Worked as an Engineer with Thane Municipal Corporation, contributing to Smart City Planning.",
   },
   {
     year: "1998 – 2003",
@@ -45,6 +45,8 @@ const milestones = [
 ];
 
 export default function JourneyPage() {
+  const [activeMilestone, setActiveMilestone] = useState<number | null>(null);
+
   return (
     <main className="min-h-screen bg-white overflow-hidden">
       <Navbar />
@@ -158,37 +160,43 @@ export default function JourneyPage() {
             <div className="relative grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-y-40 lg:gap-y-0 gap-x-6 z-10 min-w-[1000px] lg:min-w-0">
               {milestones.map((item, index) => {
                 const isAbove = index % 2 === 0;
+                const isActive = activeMilestone === index;
 
                 return (
-                  <div 
+                  <button
+                    type="button"
                     key={index} 
-                    className="relative flex flex-col items-center justify-center h-20 group cursor-pointer z-10 hover:z-50"
+                    className={`relative flex flex-col items-center justify-center h-20 cursor-pointer ${isActive ? "z-50" : "z-10"}`}
+                    onClick={() => setActiveMilestone(isActive ? null : index)}
+                    aria-expanded={isActive}
+                    aria-controls={`milestone-details-${index}`}
                   >
                     {/* ENLARGED HUB TRACK POINT PIN */}
-                    <div className="relative z-20 w-7 h-7 rounded-full bg-white border-2 border-[#6105A3] group-hover:border-[#C8A2C8] flex items-center justify-center shadow-lg transition-all duration-300 transform group-hover:scale-125">
-                      <div className="w-3.5 h-3.5 rounded-full bg-[#6105A3] shadow-[0_0_10px_#6105A3] group-hover:bg-[#6105A3]" />
+                    <div className={`relative z-20 w-7 h-7 rounded-full bg-white border-2 flex items-center justify-center shadow-lg transition-all duration-300 transform ${isActive ? "border-[#C8A2C8] scale-125" : "border-[#6105A3]"}`}>
+                      <div className="w-3.5 h-3.5 rounded-full bg-[#6105A3] shadow-[0_0_10px_#6105A3]" />
                     </div>
 
                     {/* AXIS DURATION TRACK LABEL (Larger Year) */}
-                    <div className={`absolute ${isAbove ? 'top-[calc(50%+20px)]' : 'bottom-[calc(50%+20px)]'} text-base font-mono font-black text-[#5F5660] group-hover:text-[#6105A3] tracking-widest transition-all duration-300 z-20`}>
+                    <div className={`absolute ${isAbove ? 'top-[calc(50%+20px)]' : 'bottom-[calc(50%+20px)]'} text-base font-mono font-black ${isActive ? "text-[#6105A3]" : "text-[#5F5660]"} tracking-widest transition-all duration-300 z-20`}>
                       {item.year}
                     </div>
 
                     {isAbove ? (
                       <>
                         {/* STEM LINE UP */}
-                        <div className="absolute bottom-1/2 w-[2px] h-20 bg-gradient-to-t from-[#6105A3]/40 via-[#6105A3]/10 to-transparent group-hover:from-[#6105A3]/80 transition-all duration-500 z-10" />
+                        <div className={`absolute bottom-1/2 w-[2px] h-20 bg-gradient-to-t ${isActive ? "from-[#6105A3]/80" : "from-[#6105A3]/40"} via-[#6105A3]/10 to-transparent transition-all duration-500 z-10`} />
                         
                         {/* BOLDER STATIC HEADING ABOVE TRACK */}
-                        <div className="absolute bottom-[calc(50%+68px)] w-full text-center select-none z-20 px-1 transition-all duration-300 group-hover:opacity-0 group-hover:pointer-events-none">
+                        <div className={`absolute bottom-[calc(50%+68px)] w-full text-center select-none z-20 px-1 transition-all duration-300 ${isActive ? "opacity-0 pointer-events-none" : "opacity-100"}`}>
                           <h4 className="text-[#6105A3] text-base md:text-lg font-extrabold font-serif tracking-wide leading-tight transform">
                             {item.title}
                           </h4>
                         </div>
 
-                        {/* HOVER TOOLTIP POPUP (Enlarged and optimized for presentations) */}
-                        <div 
-                          className="absolute bottom-[calc(50%+115px)] z-40 w-80 p-6 bg-white border border-[#C8A2C8] rounded-2xl shadow-2xl transition-all duration-300 opacity-0 scale-95 pointer-events-none group-hover:opacity-100 group-hover:scale-100 group-hover:pointer-events-auto"
+                        {/* CLICK-TO-EXPAND DETAILS */}
+                        <div
+                          id={`milestone-details-${index}`}
+                          className={`absolute bottom-[calc(50%+115px)] z-40 w-80 p-6 bg-white border border-[#C8A2C8] rounded-2xl shadow-2xl transition-all duration-300 ${isActive ? "opacity-100 scale-100 pointer-events-auto" : "opacity-0 scale-95 pointer-events-none"}`}
                           style={{ transformOrigin: "bottom center" }}
                         >
                           <div className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 w-4 h-4 rotate-45 bg-white border-r border-b border-[#C8A2C8]" />
@@ -208,18 +216,19 @@ export default function JourneyPage() {
                     ) : (
                       <>
                         {/* STEM LINE DOWN */}
-                        <div className="absolute top-1/2 w-[2px] h-20 bg-gradient-to-b from-[#6105A3]/40 via-[#6105A3]/10 to-transparent group-hover:from-[#6105A3]/80 transition-all duration-500 z-10" />
+                        <div className={`absolute top-1/2 w-[2px] h-20 bg-gradient-to-b ${isActive ? "from-[#6105A3]/80" : "from-[#6105A3]/40"} via-[#6105A3]/10 to-transparent transition-all duration-500 z-10`} />
                         
                         {/* BOLDER STATIC HEADING BELOW TRACK */}
-                        <div className="absolute top-[calc(50%+68px)] w-full text-center select-none z-20 px-1 transition-all duration-300 group-hover:opacity-0 group-hover:pointer-events-none">
+                        <div className={`absolute top-[calc(50%+68px)] w-full text-center select-none z-20 px-1 transition-all duration-300 ${isActive ? "opacity-0 pointer-events-none" : "opacity-100"}`}>
                           <h4 className="text-[#6105A3] text-base md:text-lg font-extrabold font-serif tracking-wide leading-tight transform">
                             {item.title}
                           </h4>
                         </div>
 
-                        {/* HOVER TOOLTIP POPUP (Enlarged and optimized for presentations) */}
-                        <div 
-                          className="absolute top-[calc(50%+115px)] z-40 w-80 p-6 bg-white border border-[#C8A2C8] rounded-2xl shadow-2xl transition-all duration-300 opacity-0 scale-95 pointer-events-none group-hover:opacity-100 group-hover:scale-100 group-hover:pointer-events-auto"
+                        {/* CLICK-TO-EXPAND DETAILS */}
+                        <div
+                          id={`milestone-details-${index}`}
+                          className={`absolute top-[calc(50%+115px)] z-40 w-80 p-6 bg-white border border-[#C8A2C8] rounded-2xl shadow-2xl transition-all duration-300 ${isActive ? "opacity-100 scale-100 pointer-events-auto" : "opacity-0 scale-95 pointer-events-none"}`}
                           style={{ transformOrigin: "top center" }}
                         >
                           <div className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-4 h-4 rotate-45 bg-white border-l border-t border-[#C8A2C8]" />
@@ -237,7 +246,7 @@ export default function JourneyPage() {
                         </div>
                       </>
                     )}
-                  </div>
+                  </button>
                 );
               })}
             </div>

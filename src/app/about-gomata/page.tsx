@@ -629,7 +629,7 @@ export default function AboutGomataPage() {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
               <div>
                 <p className="text-sm opacity-80">Village</p>
-                <p className="font-semibold">Vadavali Turmale</p>
+                <p className="font-semibold">Vadavli, Nandgaon &amp; Turmale</p>
               </div>
               <div>
                 <p className="text-sm opacity-80">FP No.</p>
