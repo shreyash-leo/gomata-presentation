@@ -1,5 +1,6 @@
 // app/about/page.tsx (or similar)
 import Image from "next/image";
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import {
   Building2,
@@ -458,6 +459,14 @@ export default function AboutPage() {
         />
         <div className="relative max-w-7xl mx-auto z-10">
           <div className="text-center mb-12">
+            <Link
+              href="/home"
+              className="mb-8 inline-flex items-center gap-3 rounded-full bg-[#6105A3] px-7 py-3.5 text-lg font-bold text-white shadow-lg transition-transform duration-300 hover:scale-105"
+            >
+              <MapPinned className="h-5 w-5" />
+              Open the Map
+            </Link>
+            <div />
             <span className="text-[#6105A3] font-semibold uppercase tracking-[0.2em] text-2xl ">
               Prime Location
             </span>

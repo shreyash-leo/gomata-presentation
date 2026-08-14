@@ -75,10 +75,16 @@ export default function Sidebar({
     return bulletPoints.map(point => point.replace(/^[•\-]\s*/, "").trim());
   };
 
-   const bulletPoints =
+  const bulletPoints =
   selectedLocation?.description
     ? parseBulletPoints(selectedLocation.description)
     : [];
+
+  const hasExpandedProjectText = [
+    "Arihant Aspire",
+    "Sai World City",
+    "Marathon Nexzone",
+  ].includes(selectedLocation?.name ?? "");
 
   if (!selectedLocation) return null;
 
@@ -365,7 +371,9 @@ export default function Sidebar({
               <div
                 style={{
                   display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit, minmax(420px, 1fr))",
+                  gridTemplateColumns: hasExpandedProjectText
+                    ? "1fr"
+                    : "repeat(auto-fit, minmax(420px, 1fr))",
                   gap: "20px 48px",
                   width: "100%",
                 }}
@@ -375,8 +383,8 @@ export default function Sidebar({
                     <li
                       key={index}
                       style={{
-                        fontSize: "18px",
-                        lineHeight: 1.7,
+                        fontSize: hasExpandedProjectText ? "36px" : "18px",
+                        lineHeight: hasExpandedProjectText ? 1.45 : 1.7,
                         color: "#4b5563",
                         marginBottom: "16px",
                         fontWeight: 400,
@@ -389,11 +397,11 @@ export default function Sidebar({
                       <span
                         style={{
                           display: "inline-block",
-                          width: "8px",
-                          height: "8px",
+                          width: hasExpandedProjectText ? "14px" : "8px",
+                          height: hasExpandedProjectText ? "14px" : "8px",
                           background: "#6105A3",
                           borderRadius: "50%",
-                          marginTop: "10px",
+                          marginTop: hasExpandedProjectText ? "19px" : "10px",
                           flexShrink: 0,
                         }}
                       />
@@ -406,8 +414,8 @@ export default function Sidebar({
                     <li
                       key={index}
                       style={{
-                        fontSize: "18px",
-                        lineHeight: 1.7,
+                        fontSize: hasExpandedProjectText ? "36px" : "18px",
+                        lineHeight: hasExpandedProjectText ? 1.45 : 1.7,
                         color: "#4b5563",
                         marginBottom: "16px",
                         fontWeight: 400,
@@ -420,11 +428,11 @@ export default function Sidebar({
                       <span
                         style={{
                           display: "inline-block",
-                          width: "8px",
-                          height: "8px",
+                          width: hasExpandedProjectText ? "14px" : "8px",
+                          height: hasExpandedProjectText ? "14px" : "8px",
                           background: "#6105A3",
                           borderRadius: "50%",
-                          marginTop: "10px",
+                          marginTop: hasExpandedProjectText ? "19px" : "10px",
                           flexShrink: 0,
                         }}
                       />
